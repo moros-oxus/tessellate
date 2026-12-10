@@ -101,8 +101,16 @@ test('a per-composition style that became shared is retired, its usages bound fo
   const host = await appliedHost(before);
   const found = retired(m, await host.snapshot(), undefined);
   expect(found.styles).toEqual([
-    { name: 'acme/typography/heading', replacement: 'typography/heading' },
-    { name: 'globex/typography/heading', replacement: 'typography/heading' },
+    {
+      kind: 'text',
+      name: 'acme/typography/heading',
+      replacement: 'typography/heading',
+    },
+    {
+      kind: 'text',
+      name: 'globex/typography/heading',
+      replacement: 'typography/heading',
+    },
   ]);
 });
 
@@ -120,7 +128,7 @@ test('a shared style that became split has no single replacement — retired, wi
     ],
   };
   const found = retired(after, await host.snapshot(), undefined);
-  expect(found.styles).toEqual([{ name: 'typography/heading' }]);
+  expect(found.styles).toEqual([{ kind: 'text', name: 'typography/heading' }]);
   expect(found.notes).toContain(
     "style 'typography/heading' is now one per composition — no single replacement; layers using it keep their values, unlinked",
   );

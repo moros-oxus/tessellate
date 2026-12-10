@@ -56,6 +56,14 @@ font size × the multiplier, per mode). A line height the model gives as a multi
 as a fixed percentage and never bound. The plan notes name every reference left unbound, and
 why.
 
+Effect styles take the model's shadow layers, in order: each is a drop shadow, or an inner
+shadow when the layer is inset, with the colour and the offsets, blur and spread exactly as
+the model gives them. A re-apply writes the whole list, so the style holds the model's layers
+and no others. Where a layer's member is a reference, it binds the same way: the colour to a
+colour variable, and the offsets, blur and spread to number variables, so a shadow can follow a
+light or dark mode. A model whose effect styles aren't in that form (from an older exporter)
+leaves them unwritten, and the plan's notes say to re-export.
+
 ## Removed and deprecated tokens
 
 The token files are the source of truth, and the plugin follows them:
@@ -66,9 +74,9 @@ The token files are the source of truth, and the plugin follows them:
   Apply. Anything without a stamp is yours and is never touched. A collection goes with
   its last variable; modes are kept.
 - A style the exporter now emits under another name — once per composition before
-  (`acme/typography/body`), shared now (`typography/body`) — is the same token: the
-  preview names the replacement, and Apply moves every layer in this file onto it before
-  removing the old style.
+  (`acme/typography/body`), shared now (`typography/body`) — is the same token, for text
+  and effect styles alike: the preview names the replacement, and Apply moves every layer
+  in this file onto it before removing the old style.
 - A **deprecated** token still exists. Its variable or style is kept and its description
   starts with `Deprecated: <reason>` — a description publishes with the library, so files
   using it see the warning in their pickers. Your own description text stays below that
@@ -138,4 +146,4 @@ and the plan splits every over-budget collection into single-mode siblings
 (`color-mode/acme/light`), naming the compositions involved in the plan notes before
 anything is written. Each split part is stamped with what it holds, so a split file reads
 as clean on the next open. The setting is not remembered: tick it again for a split file.
-A split part holds one mode, so text styles there keep plain values instead of binding.
+A split part holds one mode, so styles there keep plain values instead of binding.

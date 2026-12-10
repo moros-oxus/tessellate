@@ -61,10 +61,12 @@ figma.ui.onmessage = async (message: {
   if (message.type === 'diff') {
     // How many layers in this file still use what leaves (styles: removed, or deprecated).
     const watched = [
-      ...diffed.styles.filter((s) => s.state === 'remove').map((s) => s.name),
+      ...diffed.styles
+        .filter((s) => s.state === 'remove')
+        .map(({ kind, name }) => ({ kind, name })),
       ...read.model.styles
         .filter((s) => s.deprecated !== undefined)
-        .map((s) => s.name),
+        .map(({ kind, name }) => ({ kind, name })),
     ];
     const deprecated =
       read.model.collections.reduce(

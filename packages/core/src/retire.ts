@@ -1,6 +1,11 @@
 import type { FigmaModel } from '@vertekum/ext-export-figma';
 import { fit } from './layout';
-import { DEFAULT_POLICY, type HostSnapshot, type PlanPolicy } from './types';
+import {
+  DEFAULT_POLICY,
+  type HostSnapshot,
+  type PlanPolicy,
+  type StyleKind,
+} from './types';
 
 /**
  * What the model no longer holds. The DTCG files are the source of truth: a token removed from
@@ -11,6 +16,7 @@ import { DEFAULT_POLICY, type HostSnapshot, type PlanPolicy } from './types';
  */
 
 export interface RetiredStyle {
+  kind: StyleKind;
   name: string;
   /** The model's style that takes this one's usages, when exactly one does. */
   replacement?: string;
@@ -78,17 +84,21 @@ export function retired(
     }
   }
 
-  // Text styles — the only kind tessellate writes. A style the exporter now emits under the other
-  // naming (per composition ⇄ shared) is the same token: per-composition → shared has exactly
-  // one replacement; shared → per-composition has one per composition, and picking one would
-  // mean knowing each layer's mode.
-  const wanted = new Set(
-    model.styles.filter((s) => s.kind === 'text').map((s) => s.name),
-  );
+  // Styles, each kind on its own (a host keeps a text and an effect style of one name apart). A
+  // style the exporter now emits under the other naming (per composition ⇄ shared) is the same
+  // token: per-composition → shared has exactly one replacement; shared → per-composition has
+  // one per composition, and picking one would mean knowing each layer's mode.
+  const wantedOf = new Map<StyleKind, Set<string>>([
+    ['text', new Set()],
+    ['effect', new Set()],
+  ]);
+  for (const style of model.styles) wantedOf.get(style.kind)?.add(style.name);
   const compositions = model.source.compositions ?? [];
   const styles: RetiredStyle[] = [];
   for (const style of snapshot.styles) {
-    if (style.kind !== 'text' || style.stamp === undefined) continue;
+    if (style.stamp === undefined) continue;
+    const { kind } = style;
+    const wanted = wantedOf.get(kind) ?? new Set<string>();
     if (wanted.has(style.name)) continue;
     const [head, ...rest] = style.name.split('/');
     const shared = rest.join('/');
@@ -97,7 +107,7 @@ export function retired(
       compositions.includes(head) &&
       wanted.has(shared)
     ) {
-      styles.push({ name: style.name, replacement: shared });
+      styles.push({ kind, name: style.name, replacement: shared });
       continue;
     }
     if (compositions.some((c) => wanted.has(`${c}/${style.name}`))) {
@@ -105,7 +115,7 @@ export function retired(
         `style '${style.name}' is now one per composition — no single replacement; layers using it keep their values, unlinked`,
       );
     }
-    styles.push({ name: style.name });
+    styles.push({ kind, name: style.name });
   }
 
   return { variables, styles, collections, notes };

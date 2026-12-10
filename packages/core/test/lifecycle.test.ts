@@ -99,7 +99,7 @@ test('a style split per composition, now shared: usages move to the shared style
   expect(ops.indexOf('migrateStyleUsages')).toBeGreaterThan(
     ops.lastIndexOf('upsertTextStyle'),
   );
-  expect(ops.indexOf('removeTextStyle')).toBeGreaterThan(
+  expect(ops.indexOf('removeStyle')).toBeGreaterThan(
     ops.lastIndexOf('migrateStyleUsages'),
   );
   expect(report.migrated).toEqual([

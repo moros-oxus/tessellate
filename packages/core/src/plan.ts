@@ -1,4 +1,5 @@
 import type { FigmaModel } from '@vertekum/ext-export-figma';
+import { effectForm } from './effect-form';
 import { aliasPlacer, fit, partOf } from './layout';
 import { styleForm } from './style-form';
 import type { ModelDiff } from './types';
@@ -21,8 +22,9 @@ import {
  * (`color-mode/dark`) — decided by `fit` (shared with diff), visible in the plan's notes,
  * superseding any static output-side strategy.
  *
- * Text styles bind their members to the model's variables where `styleForm` (shared with diff)
- * allows; a reference it can't bind is applied as a plain value, and the notes say why.
+ * Text and effect styles bind their members to the model's variables where `styleForm` (shared
+ * with diff) allows; a reference it can't bind is applied as a plain value, and the notes say
+ * why. An effect style's layers come from `effectForm`: one it can't read is left unwritten.
  */
 
 function stampFor(
@@ -131,12 +133,31 @@ export function plan(
       (s) => s.name === style.name && s.kind === style.kind,
     )?.state;
     if (state === 'unchanged') continue;
-    if (style.kind !== 'text') {
-      notes.push(`style '${style.name}' (${style.kind}) is not applied in v1`);
+    const note = (line: string) => {
+      if (!notes.includes(line)) notes.push(line);
+    };
+    if (style.kind === 'effect') {
+      const effect = effectForm(style);
+      if (effect.notes.length > 0) {
+        for (const line of effect.notes) note(line);
+        continue;
+      }
+      const form = styleForm(style, model, capacity, policy);
+      for (const line of form.notes) note(line);
+      ops.push({
+        op: 'upsertEffectStyle',
+        name: style.name,
+        layers: effect.layers,
+        bindings: form.bindings,
+        ...(style.deprecated !== undefined
+          ? { deprecated: style.deprecated }
+          : {}),
+        stamp: stampFor('styles', style.name, model.version, form.applied),
+      });
       continue;
     }
     const form = styleForm(style, model, capacity, policy);
-    for (const note of form.notes) if (!notes.includes(note)) notes.push(note);
+    for (const line of form.notes) note(line);
     ops.push({
       op: 'upsertTextStyle',
       name: style.name,
@@ -156,13 +177,14 @@ export function plan(
       if (style.replacement !== undefined) {
         ops.push({
           op: 'migrateStyleUsages',
+          kind: style.kind,
           from: style.name,
           to: style.replacement,
         });
       }
     }
     for (const style of gone.styles) {
-      ops.push({ op: 'removeTextStyle', name: style.name });
+      ops.push({ op: 'removeStyle', kind: style.kind, name: style.name });
     }
     for (const { collection, name } of gone.variables) {
       ops.push({ op: 'removeVariable', collection, name });

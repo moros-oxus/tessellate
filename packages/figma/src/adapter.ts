@@ -3,10 +3,14 @@ import {
   type HostAdapter,
   type HostSnapshot,
   parseBinding,
+  type ShadowLayer,
   type SnapshotCollection,
+  type SnapshotStyle,
   type SnapshotVariable,
   type Stamp,
   type StyleBinding,
+  type StyleKind,
+  type StyleRef,
   type VariableRef,
   withDeprecation,
 } from '@tessellate/core';
@@ -25,6 +29,15 @@ const TEXT_FIELDS: Record<string, VariableBindableTextField> = {
   'font-weight': 'fontWeight',
   'letter-spacing': 'letterSpacing',
   'line-height': 'lineHeight',
+};
+
+/** An effect layer's members (`<layer>/<member>`) → the effect fields a variable binds to. */
+const EFFECT_FIELDS: Record<string, VariableBindableEffectField> = {
+  color: 'color',
+  offsetX: 'offsetX',
+  offsetY: 'offsetY',
+  blur: 'radius',
+  spread: 'spread',
 };
 
 /** Every field tessellate writes a plain value to — a stale binding on one would hide it. */
@@ -119,16 +132,31 @@ export class FigmaAdapter implements HostAdapter {
       });
     }
 
-    const styles = (await figma.getLocalTextStylesAsync()).map((style) => ({
-      kind: 'text' as const,
-      name: style.name,
-      properties: [
-        { property: 'font-family', value: style.fontName.family },
-        { property: 'font-size', value: `${style.fontSize}px` },
-      ],
-      ...(style.description ? { description: style.description } : {}),
-      stamp: readStamp(style),
-    }));
+    const styles: SnapshotStyle[] = (await figma.getLocalTextStylesAsync()).map(
+      (style) => ({
+        kind: 'text' as const,
+        name: style.name,
+        properties: [
+          { property: 'font-family', value: style.fontName.family },
+          { property: 'font-size', value: `${style.fontSize}px` },
+        ],
+        ...(style.description ? { description: style.description } : {}),
+        stamp: readStamp(style),
+      }),
+    );
+    // Effect styles compare by stamp too: their properties are only what a reader needs to see.
+    for (const style of await figma.getLocalEffectStylesAsync()) {
+      styles.push({
+        kind: 'effect',
+        name: style.name,
+        properties: style.effects.map((effect, index) => ({
+          property: String(index),
+          value: effect.type,
+        })),
+        ...(style.description ? { description: style.description } : {}),
+        stamp: readStamp(style),
+      });
+    }
     return { collections, styles };
   }
 
@@ -464,7 +492,25 @@ export class FigmaAdapter implements HostAdapter {
     return (await figma.getLocalTextStylesAsync()).find((s) => s.name === name);
   }
 
-  async migrateStyleUsages(from: string, to: string): Promise<number> {
+  private async effectStyle(name: string): Promise<EffectStyle | undefined> {
+    return (await figma.getLocalEffectStylesAsync()).find(
+      (s) => s.name === name,
+    );
+  }
+
+  private async style(
+    kind: StyleKind,
+    name: string,
+  ): Promise<TextStyle | EffectStyle | undefined> {
+    return kind === 'effect' ? this.effectStyle(name) : this.textStyle(name);
+  }
+
+  async migrateStyleUsages(
+    kind: StyleKind,
+    from: string,
+    to: string,
+  ): Promise<number> {
+    if (kind === 'effect') return this.migrateEffectUsages(from, to);
     const [source, target] = [
       await this.textStyle(from),
       await this.textStyle(to),
@@ -493,17 +539,95 @@ export class FigmaAdapter implements HostAdapter {
     return moved;
   }
 
-  async removeTextStyle(name: string): Promise<void> {
-    (await this.textStyle(name))?.remove();
+  private async migrateEffectUsages(from: string, to: string): Promise<number> {
+    const [source, target] = [
+      await this.effectStyle(from),
+      await this.effectStyle(to),
+    ];
+    if (!source) return 0;
+    if (!target) throw new Error(`no style '${to}' to move usages onto`);
+    let moved = 0;
+    for (const { node } of await source.getStyleConsumersAsync()) {
+      if (!('setEffectStyleIdAsync' in node)) continue;
+      if (node.effectStyleId !== source.id) continue;
+      await node.setEffectStyleIdAsync(target.id);
+      moved++;
+    }
+    return moved;
   }
 
-  async styleUses(names: string[]): Promise<Record<string, number>> {
+  async removeStyle(kind: StyleKind, name: string): Promise<void> {
+    (await this.style(kind, name))?.remove();
+  }
+
+  async styleUses(styles: StyleRef[]): Promise<Record<string, number>> {
     const uses: Record<string, number> = {};
-    for (const name of names) {
-      const style = await this.textStyle(name);
+    for (const { kind, name } of styles) {
+      const style = await this.style(kind, name);
       uses[name] = style ? (await style.getStyleConsumersAsync()).length : 0;
     }
     return uses;
+  }
+
+  async upsertEffectStyle(wanted: {
+    name: string;
+    layers: ShadowLayer[];
+    bindings: StyleBinding[];
+    deprecated?: string;
+    stamp: Stamp;
+  }): Promise<void> {
+    const style =
+      (await this.effectStyle(wanted.name)) ?? figma.createEffectStyle();
+    style.name = wanted.name;
+    // The whole list is written, unbound: a re-apply leaves the model's layers and no others.
+    const effects: Effect[] = wanted.layers.map(
+      (layer): DropShadowEffect | InnerShadowEffect =>
+        layer.kind === 'inner'
+          ? {
+              type: 'INNER_SHADOW',
+              color: layer.color,
+              offset: { x: layer.offsetX, y: layer.offsetY },
+              radius: layer.blur,
+              spread: layer.spread,
+              visible: true,
+              blendMode: 'NORMAL',
+            }
+          : {
+              type: 'DROP_SHADOW',
+              color: layer.color,
+              offset: { x: layer.offsetX, y: layer.offsetY },
+              radius: layer.blur,
+              spread: layer.spread,
+              visible: true,
+              blendMode: 'NORMAL',
+              showShadowBehindNode: false,
+            },
+    );
+    // Then exactly the model's bindings, each on its layer (`blur` is the effect's radius).
+    for (const binding of wanted.bindings) {
+      const match = /^(\d+)\/(.+)$/.exec(binding.property);
+      const index = Number(match?.[1]);
+      const field = EFFECT_FIELDS[match?.[2] ?? ''];
+      const effect = effects[index];
+      if (!field || !effect) continue;
+      const { variable } = await this.variable(
+        binding.collection,
+        binding.variable,
+      );
+      if (!variable) {
+        throw new Error(
+          `no variable '${binding.collection}/${binding.variable}' to bind ${binding.property}`,
+        );
+      }
+      effects[index] = figma.variables.setBoundVariableForEffect(
+        effect,
+        field,
+        variable,
+      );
+    }
+    style.effects = effects;
+    style.description = withDeprecation(style.description, wanted.deprecated);
+    style.setPluginData(STAMP_KEY, JSON.stringify(wanted.stamp));
   }
 
   async upsertTextStyle(wanted: {

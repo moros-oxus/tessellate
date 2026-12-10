@@ -1,6 +1,7 @@
 import type { VariableRef } from '@vertekum/ext-export-figma';
 import { type Binding, parseBinding } from './binding';
 import { withDeprecation } from './deprecation';
+import type { ShadowLayer } from './effect-form';
 import {
   type HostAdapter,
   type HostSnapshot,
@@ -8,6 +9,8 @@ import {
   type SnapshotStyle,
   type Stamp,
   type StyleBinding,
+  type StyleKind,
+  type StyleRef,
   stable,
 } from './types';
 
@@ -18,11 +21,14 @@ import {
  */
 export class FakeHost implements HostAdapter {
   collections = new Map<string, SnapshotCollection>();
+  /** Text styles by name. A host keeps each kind apart: one name can be both. */
   styles = new Map<string, SnapshotStyle>();
+  /** Effect styles by name. */
+  effects = new Map<string, SnapshotStyle>();
   /** The document-level binding, stored as a host stores it: serialized. */
   binding: string | undefined;
   /** Which style each layer uses — a host's style consumers. */
-  private layers = new Map<string, string>();
+  private layers = new Map<string, StyleRef>();
   /** Frames' explicit mode choices — kept by a rename, dropped with their collection. */
   frameModes = new Map<string, { collection: string; mode: string }>();
   private capacity: number | undefined;
@@ -35,7 +41,7 @@ export class FakeHost implements HostAdapter {
     return JSON.parse(
       JSON.stringify({
         collections: [...this.collections.values()],
-        styles: [...this.styles.values()],
+        styles: [...this.styles.values(), ...this.effects.values()],
       }),
     );
   }
@@ -76,7 +82,7 @@ export class FakeHost implements HostAdapter {
         }
       }
     }
-    for (const style of this.styles.values()) {
+    for (const style of [...this.styles.values(), ...this.effects.values()]) {
       for (const binding of style.bindings ?? []) {
         if (binding.collection === from) binding.collection = to;
       }
@@ -167,16 +173,7 @@ export class FakeHost implements HostAdapter {
     stamp: Stamp;
   }): Promise<void> {
     // Bindings are replaced, not merged — what a host's unbind-the-rest step leaves.
-    for (const binding of style.bindings) {
-      const exists = this.collections
-        .get(binding.collection)
-        ?.variables.some((v) => v.name === binding.variable);
-      if (!exists) {
-        throw new Error(
-          `no variable '${binding.collection}/${binding.variable}' to bind`,
-        );
-      }
-    }
+    this.checkBindings(style.bindings);
     const description = withDeprecation(
       this.styles.get(style.name)?.description,
       style.deprecated,
@@ -191,22 +188,69 @@ export class FakeHost implements HostAdapter {
     });
   }
 
-  async migrateStyleUsages(from: string, to: string): Promise<number> {
-    if (!this.styles.has(to)) throw new Error(`no style '${to}'`);
+  async upsertEffectStyle(style: {
+    name: string;
+    layers: ShadowLayer[];
+    bindings: StyleBinding[];
+    deprecated?: string;
+    stamp: Stamp;
+  }): Promise<void> {
+    // Layers and bindings are replaced, not merged — a host writes the whole effect list.
+    this.checkBindings(style.bindings);
+    const description = withDeprecation(
+      this.effects.get(style.name)?.description,
+      style.deprecated,
+    );
+    this.effects.set(style.name, {
+      kind: 'effect',
+      name: style.name,
+      properties: style.layers.map((layer, index) => ({
+        property: String(index),
+        value: layer,
+      })),
+      bindings: [...style.bindings],
+      stamp: style.stamp,
+      ...(description !== '' ? { description } : {}),
+    });
+  }
+
+  private checkBindings(bindings: StyleBinding[]): void {
+    for (const binding of bindings) {
+      const exists = this.collections
+        .get(binding.collection)
+        ?.variables.some((v) => v.name === binding.variable);
+      if (!exists) {
+        throw new Error(
+          `no variable '${binding.collection}/${binding.variable}' to bind`,
+        );
+      }
+    }
+  }
+
+  private kindOf(kind: StyleKind): Map<string, SnapshotStyle> {
+    return kind === 'effect' ? this.effects : this.styles;
+  }
+
+  async migrateStyleUsages(
+    kind: StyleKind,
+    from: string,
+    to: string,
+  ): Promise<number> {
+    if (!this.kindOf(kind).has(to)) throw new Error(`no style '${to}'`);
     let moved = 0;
     for (const [layer, style] of this.layers) {
-      if (style !== from) continue;
-      this.layers.set(layer, to);
+      if (style.kind !== kind || style.name !== from) continue;
+      this.layers.set(layer, { kind, name: to });
       moved++;
     }
     return moved;
   }
 
-  async removeTextStyle(name: string): Promise<void> {
-    this.styles.delete(name);
+  async removeStyle(kind: StyleKind, name: string): Promise<void> {
+    this.kindOf(kind).delete(name);
     // A host detaches what still used it: the layer keeps its values, unlinked.
     for (const [layer, style] of this.layers) {
-      if (style === name) this.layers.delete(layer);
+      if (style.kind === kind && style.name === name) this.layers.delete(layer);
     }
   }
 
@@ -228,10 +272,12 @@ export class FakeHost implements HostAdapter {
     }
   }
 
-  async styleUses(names: string[]): Promise<Record<string, number>> {
+  async styleUses(styles: StyleRef[]): Promise<Record<string, number>> {
     const uses: Record<string, number> = {};
-    for (const name of names) {
-      uses[name] = [...this.layers.values()].filter((s) => s === name).length;
+    for (const { kind, name } of styles) {
+      uses[name] = [...this.layers.values()].filter(
+        (s) => s.kind === kind && s.name === name,
+      ).length;
     }
     return uses;
   }
@@ -241,14 +287,14 @@ export class FakeHost implements HostAdapter {
     this.frameModes.set(frame, { collection, mode });
   }
 
-  /** Test helper: a layer uses a style. */
-  useStyle(style: string, layer: string): void {
-    this.layers.set(layer, style);
+  /** Test helper: a layer uses a style (a text style unless said). */
+  useStyle(style: string, layer: string, kind: StyleKind = 'text'): void {
+    this.layers.set(layer, { kind, name: style });
   }
 
-  /** Test helper: the style a layer uses, if any. */
+  /** Test helper: the name of the style a layer uses, if any. */
   layerStyle(layer: string): string | undefined {
-    return this.layers.get(layer);
+    return this.layers.get(layer)?.name;
   }
 
   async readBinding(): Promise<Binding | undefined> {

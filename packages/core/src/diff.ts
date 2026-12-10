@@ -251,7 +251,7 @@ export function diff(
   for (const style of gone.styles) {
     styles.push({
       name: style.name,
-      kind: 'text',
+      kind: style.kind,
       state: 'remove',
       ...(style.replacement !== undefined
         ? { replacement: style.replacement }

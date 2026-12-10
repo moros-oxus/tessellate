@@ -79,13 +79,31 @@ export async function apply(
             report.deprecated.push(`style ${op.name}`);
           }
           break;
+        case 'upsertEffectStyle':
+          await adapter.upsertEffectStyle({
+            name: op.name,
+            layers: op.layers,
+            bindings: op.bindings,
+            ...(op.deprecated !== undefined
+              ? { deprecated: op.deprecated }
+              : {}),
+            stamp: op.stamp,
+          });
+          if (op.deprecated !== undefined) {
+            report.deprecated.push(`style ${op.name}`);
+          }
+          break;
         case 'migrateStyleUsages': {
-          const layers = await adapter.migrateStyleUsages(op.from, op.to);
+          const layers = await adapter.migrateStyleUsages(
+            op.kind,
+            op.from,
+            op.to,
+          );
           report.migrated.push({ from: op.from, to: op.to, layers });
           break;
         }
-        case 'removeTextStyle':
-          await adapter.removeTextStyle(op.name);
+        case 'removeStyle':
+          await adapter.removeStyle(op.kind, op.name);
           report.removed.push(`style ${op.name}`);
           break;
         case 'removeVariable':

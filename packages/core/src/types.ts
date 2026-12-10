@@ -1,5 +1,6 @@
 import type { FigmaType, VariableRef } from '@vertekum/ext-export-figma';
 import type { Binding } from './binding';
+import type { ShadowLayer } from './effect-form';
 import type { CollectionRename } from './rename';
 import type { Retirement } from './retire';
 
@@ -45,8 +46,17 @@ export interface StyleBinding {
   variable: string;
 }
 
+/** The kinds of style a model holds; a host keeps them apart (one name can be both). */
+export type StyleKind = 'text' | 'effect';
+
+/** A style, addressed by kind AND name. */
+export interface StyleRef {
+  kind: StyleKind;
+  name: string;
+}
+
 export interface SnapshotStyle {
-  kind: 'text' | 'effect';
+  kind: StyleKind;
   name: string;
   properties: Array<{ property: string; value: unknown; variable?: string }>;
   /** The members a host holds bound, where it can say. */
@@ -103,14 +113,33 @@ export interface HostAdapter {
     deprecated?: string;
     stamp: Stamp;
   }): Promise<void>;
-  /** Moves every layer in this document using style `from` onto `to`; returns how many moved. */
-  migrateStyleUsages(from: string, to: string): Promise<number>;
-  removeTextStyle(name: string): Promise<void>;
+  /**
+   * Writes an effect style's shadow layers, in order, replacing whatever layers it held, then
+   * binds exactly `bindings` (`<layer>/<member>`) — a re-apply leaves the model's layers and
+   * bindings and no others.
+   */
+  upsertEffectStyle(style: {
+    name: string;
+    layers: ShadowLayer[];
+    bindings: StyleBinding[];
+    deprecated?: string;
+    stamp: Stamp;
+  }): Promise<void>;
+  /**
+   * Moves every layer in this document using the `kind` style `from` onto `to`; returns how
+   * many moved.
+   */
+  migrateStyleUsages(
+    kind: StyleKind,
+    from: string,
+    to: string,
+  ): Promise<number>;
+  removeStyle(kind: StyleKind, name: string): Promise<void>;
   removeVariable(collection: string, name: string): Promise<void>;
   /** Removes a collection; refuses one that still holds variables. */
   removeCollection(name: string): Promise<void>;
-  /** How many layers in this document use each named style. */
-  styleUses(names: string[]): Promise<Record<string, number>>;
+  /** How many layers in this document use each style, by name. */
+  styleUses(styles: StyleRef[]): Promise<Record<string, number>>;
   /** The artifact this document tracks — document-level storage, shared by collaborators. */
   readBinding(): Promise<Binding | undefined>;
   writeBinding(binding: Binding): Promise<void>;
@@ -136,7 +165,7 @@ export interface CollectionDiff {
 
 export interface StyleDiff {
   name: string;
-  kind: 'text' | 'effect';
+  kind: StyleKind;
   state: VariableState;
   /** `remove`: the model's style that takes this one's usages, when exactly one does. */
   replacement?: string;
@@ -185,8 +214,16 @@ export type Op =
       deprecated?: string;
       stamp: Stamp;
     }
-  | { op: 'migrateStyleUsages'; from: string; to: string }
-  | { op: 'removeTextStyle'; name: string }
+  | {
+      op: 'upsertEffectStyle';
+      name: string;
+      layers: ShadowLayer[];
+      bindings: StyleBinding[];
+      deprecated?: string;
+      stamp: Stamp;
+    }
+  | { op: 'migrateStyleUsages'; kind: StyleKind; from: string; to: string }
+  | { op: 'removeStyle'; kind: StyleKind; name: string }
   | { op: 'removeVariable'; collection: string; name: string }
   | { op: 'removeCollection'; collection: string };
 

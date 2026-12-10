@@ -13,9 +13,10 @@ import {
 } from './types';
 
 /**
- * A text style as it lands in a host: its plain values, plus the members bound to the model's
+ * A style as it lands in a host: its plain values, plus the members bound to the model's
  * variables, so the style follows the mode of whatever uses it. ONE rule shared by diff and
- * plan (like `fit`), so what the plan binds is exactly what the next diff expects.
+ * plan (like `fit`), so what the plan binds is exactly what the next diff expects. Text and
+ * effect styles share it; only the table of what binds differs.
  */
 
 export interface StyleForm {
@@ -41,6 +42,24 @@ const BINDABLE: Record<string, FigmaType> = {
   'letter-spacing': 'FLOAT',
   'line-height': 'FLOAT',
 };
+
+/** An effect layer's members (`<layer>/<member>`): the colour and the lengths; `inset` never. */
+const EFFECT_BINDABLE: Record<string, FigmaType> = {
+  color: 'COLOR',
+  offsetX: 'FLOAT',
+  offsetY: 'FLOAT',
+  blur: 'FLOAT',
+  spread: 'FLOAT',
+};
+
+function bindableType(
+  kind: FigmaStyle['kind'],
+  property: string,
+): FigmaType | undefined {
+  if (kind === 'text') return BINDABLE[property];
+  const member = /^\d+\/(.+)$/.exec(property)?.[1];
+  return member === undefined ? undefined : EFFECT_BINDABLE[member];
+}
 
 export function styleForm(
   style: FigmaStyle,
@@ -75,9 +94,9 @@ export function styleForm(
       );
       continue;
     }
-    const wants = BINDABLE[property];
+    const wants = bindableType(style.kind, property);
     if (wants === undefined) {
-      refuse(property, variable, 'a text style cannot bind it');
+      refuse(property, variable, `${a(style.kind)} style cannot bind it`);
       continue;
     }
     if (held.found.type !== wants) {
@@ -138,3 +157,6 @@ export function styleForm(
     }),
   };
 }
+
+const a = (kind: FigmaStyle['kind']): string =>
+  kind === 'effect' ? 'an effect' : 'a text';
