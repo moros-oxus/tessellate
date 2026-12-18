@@ -3,6 +3,7 @@ import {
   type HostAdapter,
   type HostSnapshot,
   parseBinding,
+  pickStyle,
   type ShadowLayer,
   type SnapshotCollection,
   type SnapshotStyle,
@@ -488,13 +489,21 @@ export class FigmaAdapter implements HostAdapter {
     await this.loadFaces(families, weights, style.fontName);
   }
 
+  /**
+   * A local style by name. Figma allows several of one kind under one name (*Duplicate style*);
+   * tessellate works with the copy it stamped, else the first — the choice the diff makes too.
+   */
   private async textStyle(name: string): Promise<TextStyle | undefined> {
-    return (await figma.getLocalTextStylesAsync()).find((s) => s.name === name);
+    return pickStyle(
+      (await figma.getLocalTextStylesAsync()).filter((s) => s.name === name),
+      (s) => readStamp(s) !== undefined,
+    );
   }
 
   private async effectStyle(name: string): Promise<EffectStyle | undefined> {
-    return (await figma.getLocalEffectStylesAsync()).find(
-      (s) => s.name === name,
+    return pickStyle(
+      (await figma.getLocalEffectStylesAsync()).filter((s) => s.name === name),
+      (s) => readStamp(s) !== undefined,
     );
   }
 
@@ -637,9 +646,8 @@ export class FigmaAdapter implements HostAdapter {
     deprecated?: string;
     stamp: Stamp;
   }): Promise<void> {
-    const styles = await figma.getLocalTextStylesAsync();
     const style =
-      styles.find((s) => s.name === wanted.name) ?? figma.createTextStyle();
+      (await this.textStyle(wanted.name)) ?? figma.createTextStyle();
     style.name = wanted.name;
     const get = (property: string) =>
       wanted.properties.find((p) => p.property === property)?.value;

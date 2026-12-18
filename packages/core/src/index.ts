@@ -20,6 +20,7 @@ export {
   type ShadowLayer,
 } from './effect-form';
 export { FakeHost } from './fake-host';
+export { hostStyles, pickStyle } from './host-styles';
 export {
   type ModelIssue,
   readModel,

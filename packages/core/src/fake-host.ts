@@ -25,6 +25,12 @@ export class FakeHost implements HostAdapter {
   styles = new Map<string, SnapshotStyle>();
   /** Effect styles by name. */
   effects = new Map<string, SnapshotStyle>();
+  /**
+   * Further local styles under a name `styles`/`effects` already hold — a host allows them (a
+   * designer's *Duplicate style*). Listed FIRST in the snapshot, so a name-only lookup would pick
+   * one; tessellate must pick the copy it stamped. Writes never reach them, as in an adapter.
+   */
+  copies: SnapshotStyle[] = [];
   /** The document-level binding, stored as a host stores it: serialized. */
   binding: string | undefined;
   /** Which style each layer uses — a host's style consumers. */
@@ -41,7 +47,11 @@ export class FakeHost implements HostAdapter {
     return JSON.parse(
       JSON.stringify({
         collections: [...this.collections.values()],
-        styles: [...this.styles.values(), ...this.effects.values()],
+        styles: [
+          ...this.copies,
+          ...this.styles.values(),
+          ...this.effects.values(),
+        ],
       }),
     );
   }
@@ -285,6 +295,21 @@ export class FakeHost implements HostAdapter {
   /** Test helper: a frame sets a collection's mode explicitly. */
   setFrameMode(frame: string, collection: string, mode: string): void {
     this.frameModes.set(frame, { collection, mode });
+  }
+
+  /**
+   * Test helper: a designer duplicates a style — an identical copy under the same name, without
+   * tessellate's stamp unless said (`stamped`: the host copied the plugin data too).
+   */
+  duplicateStyle(
+    kind: StyleKind,
+    name: string,
+    options: { stamped?: boolean } = {},
+  ): void {
+    const original = this.kindOf(kind).get(name);
+    if (!original) throw new Error(`no ${kind} style '${name}'`);
+    const { stamp, ...rest } = structuredClone(original);
+    this.copies.push(options.stamped && stamp ? { ...rest, stamp } : rest);
   }
 
   /** Test helper: a layer uses a style (a text style unless said). */

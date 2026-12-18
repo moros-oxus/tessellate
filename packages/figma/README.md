@@ -64,6 +64,10 @@ colour variable, and the offsets, blur and spread to number variables, so a shad
 light or dark mode. A model whose effect styles aren't in that form (from an older exporter)
 leaves them unwritten, and the plan's notes say to re-export.
 
+Figma allows two local styles of one kind with the same name, and *Duplicate style* makes
+one. The plugin works with the copy it made, and leaves any other untouched: the plan's notes
+name the duplicate so you can remove it.
+
 ## Removed and deprecated tokens
 
 The token files are the source of truth, and the plugin follows them:

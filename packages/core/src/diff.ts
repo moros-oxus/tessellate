@@ -1,5 +1,6 @@
 import type { FigmaModel, FigmaVariable } from '@vertekum/ext-export-figma';
 import { deprecationIn } from './deprecation';
+import { hostStyles } from './host-styles';
 import { aliasPlacer, fit, partOf } from './layout';
 import { renamedSnapshot, renames } from './rename';
 import { retired } from './retire';
@@ -215,8 +216,10 @@ export function diff(
   // Styles compare BY STAMP, not by property shape: a host cannot round-trip every property
   // in authored form (Figma reads back a subset), so the stamp — what tessellate last
   // applied — is the only honest equality. No stamp (foreign style) means update.
+  // One host style per kind and name: the stamped copy of a duplicated style (see `host-styles`).
+  const local = hostStyles(snapshot.styles);
   const styles: StyleDiff[] = model.styles.map((wanted) => {
-    const hostStyle = snapshot.styles.find(
+    const hostStyle = local.styles.find(
       (s) => s.name === wanted.name && s.kind === wanted.kind,
     );
     const want = styleForm(wanted, model, capacity, policy).applied;
@@ -229,7 +232,13 @@ export function diff(
   });
 
   // What tessellate made that the model no longer holds — listed where it lives.
-  const gone = retired(model, snapshot, capacity, policy);
+  const gone = retired(
+    model,
+    { ...snapshot, styles: local.styles },
+    capacity,
+    policy,
+  );
+  for (const note of local.notes) gone.notes.push(note);
   for (const { collection, name } of gone.variables) {
     let entry = collections.find((c) => c.name === collection);
     if (!entry) {
