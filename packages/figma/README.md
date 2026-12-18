@@ -56,6 +56,12 @@ font size × the multiplier, per mode). A line height the model gives as a multi
 as a fixed percentage and never bound. The plan notes name every reference left unbound, and
 why.
 
+A variable's **scopes** — which pickers offer it — are the model's: a colour scoped to text
+fills shows in the text colour picker only, and a variable the model gives no picker is
+offered nowhere (it can still be bound where something binds it). A variable the model
+doesn't scope is offered everywhere, as Figma does by default. A scope changed by hand shows
+as **drift**, and Apply restores the model's.
+
 Effect styles take the model's shadow layers, in order: each is a drop shadow, or an inner
 shadow when the layer is inset, with the colour and the offsets, blur and spread exactly as
 the model gives them. A re-apply writes the whole list, so the style holds the model's layers
@@ -112,9 +118,9 @@ overrides it, its mode aliases a copy in that composition's own collection
 frame's modes pick the copy's value. A copy the model stops hiding is shown again.
 
 Since one name can then live in two collections, every reference in the model names its
-collection, and an alias always reaches the collection it names. A model older than
-`draft.07` is refused; re-export it. A file applied from an older model doesn't show its
-aliases as edited.
+collection, and an alias always reaches the collection it names. The plugin reads
+`draft.08` models; an older one is refused, with the exporter version to re-export with. A
+file applied from an older model doesn't show its aliases as edited.
 
 A model built from **one** composition names that collection without the composition
 (`sub-theme`). A file applied from a model that still named it `sub-theme/acme` has the
@@ -122,6 +128,14 @@ collection **renamed in place**: it keeps its modes, its variables, every alias 
 every frame's mode choice, in this file and in files using its published library. The diff
 marks it "renamed from `sub-theme/acme`", and the apply report lists the rename with the
 library changes.
+
+### The brand set once
+
+A merged model can put what differs between compositions **behind one hidden collection**
+(`brand`, with a mode per composition): every other collection keeps only its own modes, so a
+designer sets the brand once, on the page or a frame, and everything inside follows. The
+plugin applies it like any other collection — the entries are hidden from publishing, and the
+preview's composition read-out lists the brand collection's modes.
 
 ### What the file remembers
 

@@ -123,10 +123,13 @@ export class FakeHost implements HostAdapter {
       valuesByMode: Record<string, unknown>;
       deprecated?: string;
       hiddenFromPublishing?: true;
+      scopes?: string[];
       stamp: Stamp;
     },
   ): Promise<void> {
     const held = this.collections.get(collection);
+    // As a host does: no scopes given is every picker.
+    const scopes = [...(variable.scopes ?? ['ALL_SCOPES'])];
     if (!held) throw new Error(`no collection '${collection}'`);
     const existing = held.variables.find((v) => v.name === variable.name);
     const description = withDeprecation(
@@ -143,6 +146,7 @@ export class FakeHost implements HostAdapter {
       existing.stamp = variable.stamp;
       existing.description = description;
       existing.hiddenFromPublishing = variable.hiddenFromPublishing === true;
+      existing.scopes = scopes;
     } else {
       held.variables.push({
         name: variable.name,
@@ -150,6 +154,7 @@ export class FakeHost implements HostAdapter {
         valuesByMode: { ...variable.valuesByMode },
         stamp: variable.stamp,
         hiddenFromPublishing: variable.hiddenFromPublishing === true,
+        scopes,
         ...(description !== '' ? { description } : {}),
       });
     }

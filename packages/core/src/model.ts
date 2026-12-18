@@ -14,7 +14,7 @@ import MODEL_SCHEMA from './model.schema.json';
  * Contract versions this intake understands — exactly the vendored schema's (a test pins them).
  * `draft.NN` while the model's shape is unstable, `YYYY.MM` once declared stable.
  */
-export const SUPPORTED_MODEL_VERSIONS: readonly string[] = ['draft.07'];
+export const SUPPORTED_MODEL_VERSIONS: readonly string[] = ['draft.08'];
 
 export interface ModelIssue {
   path: string;
@@ -47,7 +47,9 @@ export async function readModel(
     const message =
       typeof version === 'number'
         ? `model version ${version} predates versioned drafts — re-export with @vertekum/ext-export-figma 0.4 or newer`
-        : `model version ${JSON.stringify(version)} is not supported (supported: ${SUPPORTED_MODEL_VERSIONS.join(', ')})`;
+        : version === 'draft.07'
+          ? `model version "draft.07" is older than this plugin reads — re-export with @vertekum/ext-export-figma 0.19 or newer`
+          : `model version ${JSON.stringify(version)} is not supported (supported: ${SUPPORTED_MODEL_VERSIONS.join(', ')})`;
     return { issues: [{ path: '/version', message }] };
   }
 

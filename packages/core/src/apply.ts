@@ -56,6 +56,7 @@ export async function apply(
               ? { deprecated: op.deprecated }
               : {}),
             ...(op.hiddenFromPublishing ? { hiddenFromPublishing: true } : {}),
+            ...(op.scopes !== undefined ? { scopes: op.scopes } : {}),
             stamp: op.stamp,
           });
           if (op.deprecated !== undefined) {

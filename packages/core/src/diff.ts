@@ -18,6 +18,7 @@ import {
   type PlanPolicy,
   type SnapshotVariable,
   type StyleDiff,
+  scopeForm,
   stable,
   stampModes,
   type VariableDiff,
@@ -44,6 +45,7 @@ function desired(variable: FigmaVariable): string {
     variable.alias,
     undefined,
     variable.hiddenFromPublishing,
+    variable.scopes,
   );
 }
 
@@ -54,6 +56,7 @@ function held(variable: SnapshotVariable, wanted: FigmaVariable): string {
     variable.alias,
     formModes(wanted.valuesByMode, wanted.alias),
     variable.hiddenFromPublishing,
+    variable.scopes,
   );
 }
 
@@ -70,6 +73,7 @@ function drifted(variable: SnapshotVariable): boolean {
       : variable.alias,
     stampModes(variable.stamp),
     variable.hiddenFromPublishing,
+    variable.scopes,
   );
   return have !== variable.stamp.applied;
 }
@@ -113,6 +117,9 @@ function variableState(
   );
   if (stable(wanted.alias ?? {}) !== stable(hostAlias)) {
     details.push('alias binding changes');
+  }
+  if (stable(scopeForm(wanted.scopes)) !== stable(scopeForm(hostVar.scopes))) {
+    details.push('scopes change');
   }
   if (!!wanted.hiddenFromPublishing !== !!hostVar.hiddenFromPublishing) {
     details.push(

@@ -123,6 +123,7 @@ export class FigmaAdapter implements HostAdapter {
             ? { description: variable.description }
             : {}),
           hiddenFromPublishing: variable.hiddenFromPublishing,
+          scopes: [...variable.scopes],
           stamp: readStamp(variable),
         });
       }
@@ -238,6 +239,7 @@ export class FigmaAdapter implements HostAdapter {
       valuesByMode: Record<string, unknown>;
       deprecated?: string;
       hiddenFromPublishing?: true;
+      scopes?: string[];
       stamp: Stamp;
     },
   ): Promise<void> {
@@ -263,6 +265,8 @@ export class FigmaAdapter implements HostAdapter {
     );
     // Written either way: a copy that stops being hidden is shown again.
     variable.hiddenFromPublishing = wanted.hiddenFromPublishing === true;
+    // Written either way too: a variable whose scopes the model drops is offered everywhere again.
+    variable.scopes = (wanted.scopes ?? ['ALL_SCOPES']) as VariableScope[];
     variable.setPluginData(STAMP_KEY, JSON.stringify(wanted.stamp));
   }
 

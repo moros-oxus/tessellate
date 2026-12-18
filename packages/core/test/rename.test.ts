@@ -21,7 +21,7 @@ function model(qualified: boolean, composition = 'acme'): FigmaModel {
       modes.map((mode) => [mode, { composition, context: mode }]),
     );
   const m = {
-    version: 'draft.07',
+    version: 'draft.08',
     source: {
       target: 'figma-acme',
       compositions: [composition],
@@ -88,7 +88,7 @@ function model(qualified: boolean, composition = 'acme'): FigmaModel {
   };
   for (const collection of m.collections) {
     for (const variable of collection.variables) {
-      Object.assign(variable, { scopes: [], codeSyntax: {} });
+      Object.assign(variable, { codeSyntax: {} });
     }
   }
   return m as unknown as FigmaModel;
@@ -102,7 +102,7 @@ async function applied(m: FigmaModel, host = new FakeHost()) {
   return { host, diffed, planned, report };
 }
 
-test('the hand-written models are valid draft.07 models', async () => {
+test('the hand-written models are valid draft.08 models', async () => {
   for (const qualified of [true, false]) {
     const read = await readModel(JSON.stringify(model(qualified)));
     expect('issues' in read ? read.issues : []).toEqual([]);

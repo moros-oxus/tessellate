@@ -100,6 +100,7 @@ export function plan(
           ...(variable.hiddenFromPublishing
             ? { hiddenFromPublishing: true as const }
             : {}),
+          ...(variable.scopes !== undefined ? { scopes: variable.scopes } : {}),
           // The stamp records what THIS part holds, in host mode names — a split part holds
           // one mode, and drift is measured against exactly that.
           stamp: stampFor(
@@ -111,6 +112,7 @@ export function plan(
               alias,
               undefined,
               variable.hiddenFromPublishing,
+              variable.scopes,
             ),
           ),
         });

@@ -27,6 +27,8 @@ export interface SnapshotVariable {
   alias?: Record<string, VariableRef>;
   /** Kept out of a published library. */
   hiddenFromPublishing?: boolean;
+  /** Which pickers offer it, as the host reads them back (`['ALL_SCOPES']` = every picker). */
+  scopes?: string[];
   /** The host description — its first line carries a deprecation (see `deprecation.ts`). */
   description?: string;
   /** Present when tessellate wrote it before; absent on foreign variables. */
@@ -92,6 +94,8 @@ export interface HostAdapter {
       deprecated?: string;
       /** Kept out of a published library; absent = published (a hidden variable is shown again). */
       hiddenFromPublishing?: true;
+      /** Which pickers offer it; absent = the host's default, every picker (`ALL_SCOPES`). */
+      scopes?: string[];
       stamp: Stamp;
     },
   ): Promise<void>;
@@ -193,6 +197,7 @@ export type Op =
       valuesByMode: Record<string, unknown>;
       deprecated?: string;
       hiddenFromPublishing?: true;
+      scopes?: string[];
       stamp: Stamp;
     }
   | {
@@ -283,6 +288,7 @@ export function appliedForm(
   alias: Record<string, VariableRef | string> | undefined,
   modes?: ReadonlySet<string>,
   hidden?: boolean,
+  scopes?: readonly string[],
 ): string {
   const values: Record<string, unknown> = {};
   const aliases: Record<string, VariableRef | string> = {};
@@ -294,12 +300,28 @@ export function appliedForm(
     if (modes && !modes.has(mode)) continue;
     aliases[mode] = target;
   }
-  // `hidden` only when set, so a published variable's form is what it always was.
+  // `hidden` and `scopes` only when set, so a published, unscoped variable's form is what it
+  // always was — and stamps written before scopes existed still compare equal.
+  const scoped = scopeForm(scopes);
   return stable({
     values,
     alias: aliases,
     ...(hidden ? { hidden: true } : {}),
+    ...(scoped ? { scopes: scoped } : {}),
   });
+}
+
+/**
+ * Scopes as compared: sorted and unique, and `undefined` for the host's default — absent and
+ * `['ALL_SCOPES']` alike (every picker), which is what a host reads back for a variable no model
+ * scoped.
+ */
+export function scopeForm(
+  scopes: readonly string[] | undefined,
+): string[] | undefined {
+  if (scopes === undefined) return undefined;
+  if (scopes.length === 1 && scopes[0] === 'ALL_SCOPES') return undefined;
+  return [...new Set(scopes)].sort();
 }
 
 /**

@@ -1,5 +1,5 @@
 {
-  "version": "draft.07",
+  "version": "draft.08",
   "source": {
     "target": "figma",
     "compositions": ["acme", "globex"],
@@ -34,7 +34,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "default": "core"
@@ -53,7 +52,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "default": "core"
@@ -72,7 +70,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "default": "core"
@@ -91,7 +88,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "default": "core"
@@ -128,7 +124,6 @@
               "alpha": 1
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -160,7 +155,6 @@
               "alpha": 1
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -186,7 +180,6 @@
               "alpha": 1
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -224,7 +217,6 @@
               "hex": "#EBF1FF"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -257,7 +249,6 @@
               "hex": "#C1D5FF"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -290,7 +281,6 @@
               "hex": "#98B8FF"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -323,7 +313,6 @@
               "hex": "#709AFC"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -356,7 +345,6 @@
               "hex": "#4E7CEF"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -384,7 +372,6 @@
             "$type": "color",
             "$value": "{anchor.brand}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "acme": {
@@ -427,7 +414,6 @@
               "hex": "#2449AD"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -460,7 +446,6 @@
               "hex": "#173383"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -493,7 +478,6 @@
               "hex": "#0B205B"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -526,7 +510,6 @@
               "hex": "#EFF1F4"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -559,7 +542,6 @@
               "hex": "#D1D5DA"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -592,7 +574,6 @@
               "hex": "#B4BAC1"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -625,7 +606,6 @@
               "hex": "#989FA8"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -658,7 +638,6 @@
               "hex": "#7C858F"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -686,7 +665,6 @@
             "$type": "color",
             "$value": "{anchor.neutral}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "acme": {
@@ -729,7 +707,6 @@
               "hex": "#4C545C"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -762,7 +739,6 @@
               "hex": "#373D43"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -795,7 +771,6 @@
               "hex": "#22272C"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette",
@@ -822,7 +797,6 @@
               "hex": "#FFEBF3"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -854,7 +828,6 @@
               "hex": "#FCC1DC"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -886,7 +859,6 @@
               "hex": "#ED9DC3"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -918,7 +890,6 @@
               "hex": "#DB7AAA"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -950,7 +921,6 @@
               "hex": "#C65791"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -977,7 +947,6 @@
             "$type": "color",
             "$value": "{anchor.berry}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "acme": {
@@ -1013,7 +982,6 @@
               "hex": "#8D1F5F"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -1045,7 +1013,6 @@
               "hex": "#691245"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -1077,7 +1044,6 @@
               "hex": "#48062D"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/palette"
@@ -1130,7 +1096,6 @@
             "$type": "color",
             "$value": "{color.brand.300}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "acme/standard": {
@@ -1179,7 +1144,6 @@
             "$type": "color",
             "$value": "{color.brand.500}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "acme/standard": {
@@ -1228,7 +1192,6 @@
             "$type": "color",
             "$value": "{color.brand.700}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "acme/standard": {
@@ -1291,7 +1254,6 @@
             "$type": "color",
             "$value": "{color.neutral.100}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "light": {
@@ -1329,7 +1291,6 @@
             "$type": "color",
             "$value": "{color.neutral.900}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "light": {
@@ -1367,7 +1328,6 @@
             "$type": "color",
             "$value": "{accent.700}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "light": {
@@ -1401,7 +1361,6 @@
               "a": 1
             }
           },
-          "scopes": [],
           "codeSyntax": {}
         }
       ]

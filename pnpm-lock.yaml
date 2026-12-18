@@ -30,11 +30,11 @@ importers:
   packages/core:
     dependencies:
       '@vertekum/core':
-        specifier: ^0.18.1
-        version: 0.18.1
+        specifier: ^0.19.0
+        version: 0.19.0
       '@vertekum/ext-export-figma':
-        specifier: ^0.18.1
-        version: 0.18.1(@vertekum/core@0.18.1)
+        specifier: ^0.19.0
+        version: 0.19.0(@vertekum/core@0.19.0)
       ajv:
         specifier: ^8.20.0
         version: 8.20.0
@@ -586,16 +586,16 @@ packages:
   '@types/semver@7.8.0':
     resolution: {integrity: sha512-1mAINjtQCXXeLkJ9ehXkwOcBpqtLxiVtKhpUf83DdRNdQKV0iXZpaHYqRr7nj+wvxuJzoAmAwXI+sCNMv1CzLQ==}
 
-  '@vertekum/core@0.18.1':
-    resolution: {integrity: sha512-5u4m6hWrrxJ/UZO3YZZzKvIe7LYNuDcTJcYFZU2oWI+s7KQMxUAX2KMUcmAxlEsK3rr1CPrKaXTZ2f8xspLYFg==}
+  '@vertekum/core@0.19.0':
+    resolution: {integrity: sha512-SJbux+dzI0uWjFC2gME4x4UUa7OQoJk4wep9uNtaHUTayjW2RScbyWZ7gj/Nt8IFXAk21vu/VwT0VXzoNeZ74Q==}
 
-  '@vertekum/ext-export-figma@0.18.1':
-    resolution: {integrity: sha512-oYeStu9wp5K3cBBo9FNC6OjYtmYtGTvLVlXoWsPmcSLIj7nwIPymfWNYCidxcdZV1EF+QInPQl9Lj0MYk3FwQg==}
+  '@vertekum/ext-export-figma@0.19.0':
+    resolution: {integrity: sha512-0PWGjXpT4fCNKNwhdSi8OtBcXpr3serfDParVzNA7mORqXvhg9gsFzk8lXUgkytH5lCdEltOMQ107m476dJeSA==}
     peerDependencies:
-      '@vertekum/core': 0.18.1
+      '@vertekum/core': 0.19.0
 
-  '@vertekum/schema-dtcg@0.18.1':
-    resolution: {integrity: sha512-9smueg+GBKmPc07ND+Y8TqrB/6S4GWzsLf9bQ4VunKaW50p3JAkzIAzXBpcUgG136f0pKGP/l+J2Q3V9nQdK8A==}
+  '@vertekum/schema-dtcg@0.19.0':
+    resolution: {integrity: sha512-O3iU/sAIZDt0mOBsiDTrP0sD7Mi1EmWkZIFasU2d0fdXNcB3jBTqGpBgP6bOonOyaLE2jikvLm8FOWC0r8kKhA==}
 
   '@vitest/expect@3.2.7':
     resolution: {integrity: sha512-E8eBXaKibuvH2pSZErOjdVb5vF4PbKYcrnluBTYxEk1l/VhhwZg1kZQsdtjq+CsF5CFydf2Rdkz7jDHKSisi3w==}
@@ -749,8 +749,8 @@ packages:
     engines: {node: '>=18.0.0', npm: '>=8.0.0'}
     hasBin: true
 
-  semver@7.8.5:
-    resolution: {integrity: sha512-Y7/KDsb8LjooZpwaqGyulO6DQlksgCncchHGk+sZIY4SBvUocMBEFH5Ur1fI4dV+Jvl0w6cjvucaIi40puRioA==}
+  semver@7.8.6:
+    resolution: {integrity: sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==}
     engines: {node: '>=10'}
     hasBin: true
 
@@ -1170,20 +1170,20 @@ snapshots:
 
   '@types/semver@7.8.0': {}
 
-  '@vertekum/core@0.18.1':
+  '@vertekum/core@0.19.0':
     dependencies:
-      '@vertekum/schema-dtcg': 0.18.1
+      '@vertekum/schema-dtcg': 0.19.0
       ajv: 8.20.0
       culori: 4.0.2
-      semver: 7.8.5
+      semver: 7.8.6
       zod: 3.25.76
 
-  '@vertekum/ext-export-figma@0.18.1(@vertekum/core@0.18.1)':
+  '@vertekum/ext-export-figma@0.19.0(@vertekum/core@0.19.0)':
     dependencies:
-      '@vertekum/core': 0.18.1
+      '@vertekum/core': 0.19.0
       zod: 3.25.76
 
-  '@vertekum/schema-dtcg@0.18.1': {}
+  '@vertekum/schema-dtcg@0.19.0': {}
 
   '@vitest/expect@3.2.7':
     dependencies:
@@ -1394,7 +1394,7 @@ snapshots:
       '@rollup/rollup-win32-x64-msvc': 4.63.1
       fsevents: 2.3.3
 
-  semver@7.8.5: {}
+  semver@7.8.6: {}
 
   siginfo@2.0.0: {}
 

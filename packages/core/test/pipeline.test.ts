@@ -26,7 +26,7 @@ test('intake validates and pins the version', async () => {
   );
   const unsupported = await readModel('{"version": "draft.03"}');
   expect('issues' in unsupported && unsupported.issues[0]?.message).toMatch(
-    /version "draft\.03" is not supported \(supported: draft\.07\)/,
+    /version "draft\.03" is not supported \(supported: draft\.08\)/,
   );
   // draft.06 aliases name no collection; draft.07 does — a draft.06 model is re-exported.
   const previous = await readModel('{"version": "draft.06"}');

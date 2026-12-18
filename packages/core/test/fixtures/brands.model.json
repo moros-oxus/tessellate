@@ -1,5 +1,5 @@
 {
-  "version": "draft.07",
+  "version": "draft.08",
   "source": {
     "target": "figma-brands",
     "compositions": ["default", "alt"],
@@ -27,7 +27,6 @@
             "$type": "color",
             "$value": "{color.accent}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "default": {
@@ -83,7 +82,6 @@
               "hex": "#ff2200"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "default/light": "core",
@@ -130,7 +128,6 @@
               "unit": "rem"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "cozy": "core",
@@ -151,7 +148,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "cozy": "core",

@@ -1,5 +1,5 @@
 {
-  "version": "draft.07",
+  "version": "draft.08",
   "source": {
     "target": "figma-native",
     "compositions": ["showcase"],
@@ -27,7 +27,6 @@
             "$type": "color",
             "$value": "{color.accent}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "default": {
@@ -71,7 +70,6 @@
               "hex": "#ff2200"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "light": "core",
@@ -98,7 +96,6 @@
               "unit": "rem"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "cozy": "core",
@@ -119,7 +116,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "cozy": "core",

@@ -1,5 +1,5 @@
 {
-  "version": "draft.07",
+  "version": "draft.08",
   "source": {
     "target": "figma",
     "compositions": ["brand-a", "brand-b"],
@@ -25,7 +25,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "default": "core"
@@ -41,7 +40,6 @@
             "$type": "fontFamily",
             "$value": ["Inter", "sans-serif"]
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "default": "core"
@@ -57,7 +55,6 @@
             "$type": "fontFamily",
             "$value": ["Lora", "serif"]
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "default": "core"
@@ -90,7 +87,6 @@
             "$type": "color",
             "$value": "{mist}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "brand-a": {
@@ -132,7 +128,6 @@
               "alpha": 1
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "brand-a": "theme",
@@ -156,7 +151,6 @@
             "$type": "number",
             "$value": 1.5
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "brand-a": "theme",
@@ -174,7 +168,6 @@
             "$type": "fontFamily",
             "$value": "{font.sans}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "brand-a": {
@@ -202,7 +195,6 @@
             "$type": "fontWeight",
             "$value": 700
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "brand-a": "theme",
@@ -271,7 +263,6 @@
               "alpha": 1
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "brand-a/light": "brand-a/light",
@@ -325,7 +316,6 @@
             "$type": "color",
             "$value": "{mist}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "standard": {
@@ -350,7 +340,6 @@
             "$type": "fontFamily",
             "$value": "{font.sans}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "standard": {
@@ -395,7 +384,6 @@
             "$type": "fontFamily",
             "$value": "{font.sans}"
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "v1": {
@@ -450,7 +438,6 @@
               "alpha": 1
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "standard": "theme",
@@ -469,7 +456,6 @@
             "$type": "fontWeight",
             "$value": 700
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "standard": "theme",

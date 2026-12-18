@@ -51,7 +51,6 @@ const variable = (
   name,
   type,
   valuesByMode,
-  scopes: [],
   codeSyntax: {},
 });
 
@@ -60,7 +59,7 @@ const model = (
   compositions: string[] = ['acme'],
 ): FigmaModel =>
   ({
-    version: 'draft.07',
+    version: 'draft.08',
     source: {
       compositions,
       generator: '@vertekum/ext-export-figma',

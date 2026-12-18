@@ -1,5 +1,5 @@
 {
-  "version": "draft.07",
+  "version": "draft.08",
   "source": {
     "target": "figma",
     "compositions": ["acme", "globex"],
@@ -37,7 +37,6 @@
             "$type": "fontFamily",
             "$value": ["Inter", "sans-serif"]
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/core",
@@ -58,7 +57,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/core",
@@ -76,7 +74,6 @@
             "$type": "fontWeight",
             "$value": 700
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/core",
@@ -93,7 +90,6 @@
             "$type": "fontWeight",
             "$value": 900
           },
-          "scopes": [],
           "codeSyntax": {},
           "alias": {
             "acme": {
@@ -120,7 +116,6 @@
               "unit": "px"
             }
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/core",
@@ -138,7 +133,6 @@
             "$type": "number",
             "$value": 1.25
           },
-          "scopes": [],
           "codeSyntax": {},
           "sources": {
             "acme": "acme/core",
@@ -160,7 +154,6 @@
             "acme": "theme",
             "globex": "theme"
           },
-          "scopes": [],
           "codeSyntax": {}
         }
       ]
@@ -175,7 +168,6 @@
           "valuesByMode": {
             "default": 0
           },
-          "scopes": [],
           "codeSyntax": {}
         }
       ]

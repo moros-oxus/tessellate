@@ -1,0 +1,797 @@
+{
+  "version": "draft.08",
+  "source": {
+    "target": "figma",
+    "compositions": ["brand-a", "brand-b"],
+    "generator": "@vertekum/ext-export-figma",
+    "notices": [
+      "collection 'scheme': 1 variable(s) have no value in 'brand-b' — aliased to NOT_AVAILABLE (glow)"
+    ],
+    "notAvailable": {
+      "collection": "NOT_AVAILABLE",
+      "variables": {
+        "COLOR": "NOT_AVAILABLE/COLOR"
+      }
+    },
+    "fingerprint": "sha256:8468fddd4d602eb2e9242eb7bb14cf17299679275fa4b22355e07bc898e57e07"
+  },
+  "collections": [
+    {
+      "name": "core",
+      "modes": ["default"],
+      "variables": [
+        {
+          "name": "space/gap",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 8
+          },
+          "source": {
+            "$type": "dimension",
+            "$value": {
+              "value": 8,
+              "unit": "px"
+            }
+          },
+          "codeSyntax": {},
+          "sources": {
+            "default": "core"
+          },
+          "scopes": []
+        },
+        {
+          "name": "font/sans",
+          "type": "STRING",
+          "valuesByMode": {
+            "default": "Inter"
+          },
+          "source": {
+            "$type": "fontFamily",
+            "$value": ["Inter", "sans-serif"]
+          },
+          "codeSyntax": {},
+          "sources": {
+            "default": "core"
+          },
+          "scopes": []
+        },
+        {
+          "name": "font/serif",
+          "type": "STRING",
+          "valuesByMode": {
+            "default": "Lora"
+          },
+          "source": {
+            "$type": "fontFamily",
+            "$value": ["Lora", "serif"]
+          },
+          "codeSyntax": {},
+          "sources": {
+            "default": "core"
+          },
+          "scopes": []
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "modes": ["default"],
+      "variables": [
+        {
+          "name": "surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.0502,
+              "g": 0.5716,
+              "b": 0.5948,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": "{mist}"
+          },
+          "codeSyntax": {},
+          "alias": {
+            "default": {
+              "collection": "brand",
+              "name": "theme/surface"
+            }
+          },
+          "scopes": ["FRAME_FILL", "SHAPE_FILL"]
+        },
+        {
+          "name": "accent",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 0.7064,
+              "g": 0.4086,
+              "b": 0.3608,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 30],
+              "alpha": 1
+            }
+          },
+          "codeSyntax": {},
+          "alias": {
+            "default": {
+              "collection": "brand",
+              "name": "theme/accent"
+            }
+          },
+          "scopes": ["TEXT_FILL"]
+        },
+        {
+          "name": "leading",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 12
+          },
+          "source": {
+            "$type": "number",
+            "$value": 1.5
+          },
+          "codeSyntax": {},
+          "sources": {
+            "default": "theme"
+          },
+          "scopes": []
+        },
+        {
+          "name": "heading/family",
+          "type": "STRING",
+          "valuesByMode": {
+            "default": "Inter"
+          },
+          "source": {
+            "$type": "fontFamily",
+            "$value": "{font.sans}"
+          },
+          "codeSyntax": {},
+          "alias": {
+            "default": {
+              "collection": "brand",
+              "name": "theme/heading/family"
+            }
+          },
+          "scopes": ["FONT_FAMILY"]
+        },
+        {
+          "name": "heading/weight",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "default": 700
+          },
+          "source": {
+            "$type": "fontWeight",
+            "$value": 700
+          },
+          "codeSyntax": {},
+          "alias": {
+            "default": {
+              "collection": "brand",
+              "name": "theme/heading/weight"
+            }
+          },
+          "scopes": []
+        }
+      ]
+    },
+    {
+      "name": "scheme",
+      "modes": ["light", "dark"],
+      "variables": [
+        {
+          "name": "mist",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "r": 0.0502,
+              "g": 0.5716,
+              "b": 0.5948,
+              "a": 1
+            },
+            "dark": {
+              "r": 0.0805,
+              "g": 0.5646,
+              "b": 0.6316,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 200],
+              "alpha": 1
+            }
+          },
+          "codeSyntax": {},
+          "alias": {
+            "light": {
+              "collection": "brand",
+              "name": "scheme/light/mist"
+            },
+            "dark": {
+              "collection": "brand",
+              "name": "scheme/dark/mist"
+            }
+          },
+          "scopes": []
+        },
+        {
+          "name": "glow",
+          "type": "COLOR",
+          "valuesByMode": {
+            "light": {
+              "r": 0.5937,
+              "g": 0.4908,
+              "b": 0.1901,
+              "a": 1
+            },
+            "dark": {
+              "r": 0.5763,
+              "g": 0.499,
+              "b": 0.1927,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 90],
+              "alpha": 1
+            }
+          },
+          "codeSyntax": {},
+          "alias": {
+            "light": {
+              "collection": "brand",
+              "name": "scheme/light/glow"
+            },
+            "dark": {
+              "collection": "brand",
+              "name": "scheme/dark/glow"
+            }
+          },
+          "scopes": []
+        }
+      ]
+    },
+    {
+      "name": "sub-theme/brand-a",
+      "modes": ["standard", "promo"],
+      "variables": [
+        {
+          "name": "surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "standard": {
+              "r": 0.0502,
+              "g": 0.5716,
+              "b": 0.5948,
+              "a": 1
+            },
+            "promo": {
+              "r": 0.7021,
+              "g": 0.3991,
+              "b": 0.4488,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": "{mist}"
+          },
+          "codeSyntax": {},
+          "alias": {
+            "standard": {
+              "collection": "scheme",
+              "name": "mist"
+            }
+          },
+          "sources": {
+            "standard": "theme",
+            "promo": "brand-a/promo"
+          },
+          "hiddenFromPublishing": true,
+          "scopes": []
+        },
+        {
+          "name": "heading/family",
+          "type": "STRING",
+          "valuesByMode": {
+            "standard": "Inter",
+            "promo": "Lora"
+          },
+          "source": {
+            "$type": "fontFamily",
+            "$value": "{font.sans}"
+          },
+          "codeSyntax": {},
+          "alias": {
+            "standard": {
+              "collection": "core",
+              "name": "font/sans"
+            },
+            "promo": {
+              "collection": "core",
+              "name": "font/serif"
+            }
+          },
+          "sources": {
+            "standard": "theme",
+            "promo": "brand-a/promo"
+          },
+          "hiddenFromPublishing": true,
+          "scopes": []
+        }
+      ],
+      "modeSources": {
+        "standard": {
+          "composition": "brand-a",
+          "context": "standard"
+        },
+        "promo": {
+          "composition": "brand-a",
+          "context": "promo"
+        }
+      }
+    },
+    {
+      "name": "version/brand-a",
+      "modes": ["v1", "v2"],
+      "variables": [
+        {
+          "name": "heading/family",
+          "type": "STRING",
+          "valuesByMode": {
+            "v1": "Inter",
+            "v2": "Merriweather"
+          },
+          "source": {
+            "$type": "fontFamily",
+            "$value": "{font.sans}"
+          },
+          "codeSyntax": {},
+          "alias": {
+            "v1": {
+              "collection": "sub-theme/brand-a",
+              "name": "heading/family"
+            }
+          },
+          "sources": {
+            "v1": "theme",
+            "v2": "brand-a/v2"
+          },
+          "hiddenFromPublishing": true,
+          "scopes": []
+        }
+      ],
+      "modeSources": {
+        "v1": {
+          "composition": "brand-a",
+          "context": "v1"
+        },
+        "v2": {
+          "composition": "brand-a",
+          "context": "v2"
+        }
+      }
+    },
+    {
+      "name": "sub-theme/brand-b",
+      "modes": ["standard", "editorial"],
+      "variables": [
+        {
+          "name": "accent",
+          "type": "COLOR",
+          "valuesByMode": {
+            "standard": {
+              "r": 0.7064,
+              "g": 0.4086,
+              "b": 0.3608,
+              "a": 1
+            },
+            "editorial": {
+              "r": 0.6732,
+              "g": 0.4429,
+              "b": 0.2434,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 30],
+              "alpha": 1
+            }
+          },
+          "codeSyntax": {},
+          "sources": {
+            "standard": "theme",
+            "editorial": "brand-b/editorial"
+          },
+          "hiddenFromPublishing": true,
+          "scopes": []
+        },
+        {
+          "name": "heading/weight",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "standard": 700,
+            "editorial": 400
+          },
+          "source": {
+            "$type": "fontWeight",
+            "$value": 700
+          },
+          "codeSyntax": {},
+          "sources": {
+            "standard": "theme",
+            "editorial": "brand-b/editorial"
+          },
+          "hiddenFromPublishing": true,
+          "scopes": []
+        }
+      ],
+      "modeSources": {
+        "standard": {
+          "composition": "brand-b",
+          "context": "standard"
+        },
+        "editorial": {
+          "composition": "brand-b",
+          "context": "editorial"
+        }
+      }
+    },
+    {
+      "name": "brand",
+      "modes": ["brand-a", "brand-b"],
+      "variables": [
+        {
+          "name": "theme/surface",
+          "type": "COLOR",
+          "valuesByMode": {
+            "brand-a": {
+              "r": 0.0502,
+              "g": 0.5716,
+              "b": 0.5948,
+              "a": 1
+            },
+            "brand-b": {
+              "r": 0.0502,
+              "g": 0.5716,
+              "b": 0.5948,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": "{mist}"
+          },
+          "hiddenFromPublishing": true,
+          "codeSyntax": {},
+          "alias": {
+            "brand-a": {
+              "collection": "sub-theme/brand-a",
+              "name": "surface"
+            },
+            "brand-b": {
+              "collection": "scheme",
+              "name": "mist"
+            }
+          },
+          "sources": {
+            "brand-a": "theme",
+            "brand-b": "theme"
+          },
+          "scopes": []
+        },
+        {
+          "name": "theme/accent",
+          "type": "COLOR",
+          "valuesByMode": {
+            "brand-a": {
+              "r": 0.7064,
+              "g": 0.4086,
+              "b": 0.3608,
+              "a": 1
+            },
+            "brand-b": {
+              "r": 0.7064,
+              "g": 0.4086,
+              "b": 0.3608,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 30],
+              "alpha": 1
+            }
+          },
+          "hiddenFromPublishing": true,
+          "codeSyntax": {},
+          "sources": {
+            "brand-a": "theme",
+            "brand-b": "theme"
+          },
+          "alias": {
+            "brand-b": {
+              "collection": "sub-theme/brand-b",
+              "name": "accent"
+            }
+          },
+          "scopes": []
+        },
+        {
+          "name": "theme/heading/family",
+          "type": "STRING",
+          "valuesByMode": {
+            "brand-a": "Inter",
+            "brand-b": "Inter"
+          },
+          "source": {
+            "$type": "fontFamily",
+            "$value": "{font.sans}"
+          },
+          "hiddenFromPublishing": true,
+          "codeSyntax": {},
+          "alias": {
+            "brand-a": {
+              "collection": "version/brand-a",
+              "name": "heading/family"
+            },
+            "brand-b": {
+              "collection": "core",
+              "name": "font/sans"
+            }
+          },
+          "sources": {
+            "brand-a": "theme",
+            "brand-b": "theme"
+          },
+          "scopes": []
+        },
+        {
+          "name": "theme/heading/weight",
+          "type": "FLOAT",
+          "valuesByMode": {
+            "brand-a": 700,
+            "brand-b": 700
+          },
+          "source": {
+            "$type": "fontWeight",
+            "$value": 700
+          },
+          "hiddenFromPublishing": true,
+          "codeSyntax": {},
+          "sources": {
+            "brand-a": "theme",
+            "brand-b": "theme"
+          },
+          "alias": {
+            "brand-b": {
+              "collection": "sub-theme/brand-b",
+              "name": "heading/weight"
+            }
+          },
+          "scopes": []
+        },
+        {
+          "name": "scheme/light/mist",
+          "type": "COLOR",
+          "valuesByMode": {
+            "brand-a": {
+              "r": 0.0502,
+              "g": 0.5716,
+              "b": 0.5948,
+              "a": 1
+            },
+            "brand-b": {
+              "r": 0.0502,
+              "g": 0.5716,
+              "b": 0.5948,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 200],
+              "alpha": 1
+            }
+          },
+          "hiddenFromPublishing": true,
+          "codeSyntax": {},
+          "sources": {
+            "brand-a": "brand-a/light",
+            "brand-b": "brand-b/light"
+          },
+          "scopes": []
+        },
+        {
+          "name": "scheme/dark/mist",
+          "type": "COLOR",
+          "valuesByMode": {
+            "brand-a": {
+              "r": 0.0805,
+              "g": 0.5646,
+              "b": 0.6316,
+              "a": 1
+            },
+            "brand-b": {
+              "r": 0.137,
+              "g": 0.5554,
+              "b": 0.6641,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 200],
+              "alpha": 1
+            }
+          },
+          "hiddenFromPublishing": true,
+          "codeSyntax": {},
+          "sources": {
+            "brand-a": "brand-a/dark",
+            "brand-b": "brand-b/dark"
+          },
+          "scopes": []
+        },
+        {
+          "name": "scheme/light/glow",
+          "type": "COLOR",
+          "valuesByMode": {
+            "brand-a": {
+              "r": 0.5937,
+              "g": 0.4908,
+              "b": 0.1901,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 90],
+              "alpha": 1
+            }
+          },
+          "hiddenFromPublishing": true,
+          "codeSyntax": {},
+          "sources": {
+            "brand-a": "brand-a/light"
+          },
+          "alias": {
+            "brand-b": {
+              "collection": "NOT_AVAILABLE",
+              "name": "NOT_AVAILABLE/COLOR"
+            }
+          },
+          "scopes": []
+        },
+        {
+          "name": "scheme/dark/glow",
+          "type": "COLOR",
+          "valuesByMode": {
+            "brand-a": {
+              "r": 0.5763,
+              "g": 0.499,
+              "b": 0.1927,
+              "a": 1
+            }
+          },
+          "source": {
+            "$type": "color",
+            "$value": {
+              "colorSpace": "oklch",
+              "components": [0.6, 0.1, 90],
+              "alpha": 1
+            }
+          },
+          "hiddenFromPublishing": true,
+          "codeSyntax": {},
+          "sources": {
+            "brand-a": "brand-a/dark"
+          },
+          "alias": {
+            "brand-b": {
+              "collection": "NOT_AVAILABLE",
+              "name": "NOT_AVAILABLE/COLOR"
+            }
+          },
+          "scopes": []
+        }
+      ],
+      "modeSources": {
+        "brand-a": {
+          "composition": "brand-a"
+        },
+        "brand-b": {
+          "composition": "brand-b"
+        }
+      }
+    },
+    {
+      "name": "NOT_AVAILABLE",
+      "modes": ["default"],
+      "variables": [
+        {
+          "name": "NOT_AVAILABLE/COLOR",
+          "type": "COLOR",
+          "valuesByMode": {
+            "default": {
+              "r": 1,
+              "g": 0,
+              "b": 1,
+              "a": 1
+            }
+          },
+          "codeSyntax": {},
+          "scopes": []
+        }
+      ]
+    }
+  ],
+  "styles": [
+    {
+      "kind": "text",
+      "name": "title",
+      "properties": [
+        {
+          "property": "font-family",
+          "value": "Inter, sans-serif",
+          "variable": "heading/family",
+          "collection": "theme"
+        },
+        {
+          "property": "font-size",
+          "value": "8px",
+          "variable": "space/gap",
+          "collection": "core"
+        },
+        {
+          "property": "font-weight",
+          "value": 700,
+          "variable": "heading/weight",
+          "collection": "theme"
+        },
+        {
+          "property": "line-height",
+          "value": "12px",
+          "variable": "leading",
+          "collection": "theme"
+        }
+      ],
+      "source": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{heading.family}",
+          "fontSize": "{space.gap}",
+          "fontWeight": "{heading.weight}",
+          "lineHeight": "{leading}"
+        }
+      }
+    }
+  ]
+}
